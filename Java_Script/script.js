@@ -1,6 +1,6 @@
 /**
  * Santosh Dhanvade Portfolio Logic
- * Handles dynamic GitHub repository fetching, LeetCode stats, and certificates
+ * Handles dynamic GitHub repository fetching, LeetCode stats, certificates, and scroll animations
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -41,6 +41,41 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     updateVisitorCount();
     // --------------------------------------
+
+    // ---  Scroll Animations ---
+    const animStyle = document.createElement('style');
+    animStyle.innerHTML = `
+        .fade-up-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fade-up-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    `;
+    document.head.appendChild(animStyle);
+
+    // 2. Create the Observer to watch when elements enter the screen
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target); // Stop observing once animated (animates only once)
+            }
+        });
+    }, { 
+        threshold: 0.1, // Trigger when 10% of the element is visible
+        rootMargin: "0px 0px -50px 0px" // Trigger slightly before it hits the exact bottom of the screen
+    });
+
+    // 3. Apply the class and observer to all section cards
+    document.querySelectorAll('.section-card').forEach((section) => {
+        section.classList.add('fade-up-element');
+        scrollObserver.observe(section);
+    });
+    // -------------------------------------------
 
     // Helper: Fetch with LocalStorage Caching (Protects you from Rate Limits!)
     async function fetchWithCache(key, url, hours = 12) {
