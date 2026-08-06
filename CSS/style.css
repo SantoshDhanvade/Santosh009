@@ -22,6 +22,41 @@ body {
     line-height: 1.6;
 }
 
+/* 1. Define the animation */
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Apply the animation to all section cards */
+.section-card {
+    opacity: 0; /* Hide initially */
+    animation: fadeUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 3. Add delays so they don't all animate at the exact same time */
+#about {
+    animation-delay: 0.2s;
+}
+
+#connect {
+    animation-delay: 0.4s;
+}
+
+#certificates {
+    animation-delay: 0.6s;
+}
+
+#projects {
+    animation-delay: 0.8s;
+}
+
 img {
     max-width: 100%;
     display: block;

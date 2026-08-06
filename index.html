@@ -8,6 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Add AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
     <link rel="stylesheet" href="CSS/style.css" />
 </head>
 <body>
@@ -54,7 +58,7 @@
         </section>
 
         <!-- About Me Section -->
-        <section id="about" class="section-card mt-32">
+        <section id="about" class="section-card mt-32" data-aos="fade-up">
             <h2 class="section-title">About Me</h2>
             <div class="about-grid">
                 <div class="info-card">
@@ -69,7 +73,7 @@
                     <strong>Education</strong>
                     <ul class="info-list">
                         <li>
-                            <strong>B.Sc. Computer Science</strong><br>
+                            <strong>B.Sc. Computer Science</strong>
                             Balwant College, Vita (Shivaji University, Kolhapur)<br>
                             <em>Graduated: March 2026 | Result: A+ (8.51 CGPA)</em> 
                         </li>
@@ -91,7 +95,7 @@
         </section>
 
         <!-- Connect & Stats Section -->
-        <section id="connect" class="section-card" style="margin-top:32px;">
+        <section id="connect" class="section-card" style="margin-top:32px;" data-aos="fade-up">
             <h2 class="section-title">Connect & Stats</h2>
             <div class="about-grid">
                 <div class="info-card">
@@ -116,7 +120,7 @@
         </section>
 
         <!-- Certificates Section -->
-        <section id="certificates" class="section-card" style="margin-top:32px;">
+        <section id="certificates" class="section-card" style="margin-top:32px;" data-aos="fade-up">
             <h2 class="section-title">Certificates</h2>
             <div class="certificates-grid" id="certificates-container">
                 <!-- Certificates will be injected here via JavaScript -->
@@ -124,7 +128,7 @@
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="section-card" style="margin-top:32px;">
+        <section id="projects" class="section-card" style="margin-top:32px;" data-aos="fade-up">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 24px;">
                 <h2 class="section-title" style="margin-bottom: 0;">Projects</h2>
                 <input type="text" id="project-search" placeholder="🔍 Search projects or tech..." class="project-search-input">
@@ -140,10 +144,21 @@
         </section>
 
         <footer>
-            <p>&copy; 2024 Santosh Dhanvade. Built with Passion, HTML, CSS, and JS.</p>
+            <p>&copy; 2026 Santosh Dhanvade. Built with Passion, HTML, CSS, and JS.</p>
         </footer>
     </div>
+    
     <!-- Link to your JavaScript file -->
     <script src="Java_Script/script.js"></script>
+
+    <!-- Add AOS Animation Library & Initialize -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,  // The speed of the fluid animation
+            once: true,     // Only animate once when scrolling down
+            offset: 100     // Starts the animation slightly before the section hits the screen
+        });
+    </script>
 </body>
 </html>
