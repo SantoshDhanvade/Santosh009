@@ -29,22 +29,6 @@ document.addEventListener('DOMContentLoaded', function () {
             img: "Certificate/Full Stack Web Dev in PY.png",
             issuedBy: "MySirG.com",
             date: "19-Aug-2025"
-        },
-        { 
-            id: 4, 
-            title: "Java Collection API", 
-            desc: "In-depth specialization in Java's Collection Framework and related APIs.", 
-            img: "Certificate/certificate4.jpg",
-            issuedBy: "MySirG.com",
-            date: "Appring may 2026"
-        },
-        { 
-            id: 5, 
-            title: "Advanced DSA (15 Pattern Mastery)", 
-            desc: "Advanced problem-solving course mastering 15 essential algorithmic patterns.", 
-            img: "Certificate/certificate5.jpg",
-            issuedBy: "MySirG.com",
-            date: "Appring may 2026"
         }
     ];
 

@@ -253,39 +253,46 @@ document.addEventListener('DOMContentLoaded', function () {
 
         try {
             // Caching LeetCode API for 12 hours
-            const data = await fetchWithCache('leetcode_stats', `https://alfa-leetcode-api.onrender.com/${leetcodeUsername}/solved`);
+            const data = await fetchWithCache('leetcode_stats_v2', `https://alfa-leetcode-api.onrender.com/${leetcodeUsername}/solved`);
 
-            if (data && data.solvedProblem !== undefined) {
-                // Calculate Percentages for Progress Bars
-                const total = data.solvedProblem || 1; 
-                const easyPct = Math.round((data.easySolved / total) * 100);
-                const medPct = Math.round((data.mediumSolved / total) * 100);
-                const hardPct = Math.round((data.hardSolved / total) * 100);
+            const easySolved = Number(data?.easySolved);
+            const mediumSolved = Number(data?.mediumSolved);
+            const hardSolved = Number(data?.hardSolved);
+            const totalSolved = Number(data?.solvedProblem);
+            const categoryTotal = easySolved + mediumSolved + hardSolved;
+            const countsAreValid = [easySolved, mediumSolved, hardSolved, totalSolved]
+                .every(count => Number.isInteger(count) && count >= 0);
 
-                container.innerHTML = `
+            if (!countsAreValid || categoryTotal !== totalSolved) {
+                throw new Error("LeetCode API returned inconsistent solved-problem counts");
+            }
+
+            const total = totalSolved || 1;
+            const easyPct = Math.round((easySolved / total) * 100);
+            const medPct = Math.round((mediumSolved / total) * 100);
+            const hardPct = Math.round((hardSolved / total) * 100);
+
+            container.innerHTML = `
                     <div class="lc-stat">
-                        <span>${data.solvedProblem}</span>
+                        <span>${totalSolved}</span>
                         <small>Total Solved</small>
                     </div>
                     <div class="lc-stat lc-easy">
-                        <span>${data.easySolved}</span>
+                        <span>${easySolved}</span>
                         <small>Easy</small>
                         <div class="lc-progress-bg"><div class="lc-progress-fill" style="width: ${easyPct}%; background: #00b8a3;"></div></div>
                     </div>
                     <div class="lc-stat lc-med">
-                        <span>${data.mediumSolved}</span>
+                        <span>${mediumSolved}</span>
                         <small>Medium</small>
                         <div class="lc-progress-bg"><div class="lc-progress-fill" style="width: ${medPct}%; background: #ffc01e;"></div></div>
                     </div>
                     <div class="lc-stat lc-hard">
-                        <span>${data.hardSolved}</span>
+                        <span>${hardSolved}</span>
                         <small>Hard</small>
                         <div class="lc-progress-bg"><div class="lc-progress-fill" style="width: ${hardPct}%; background: #ff375f;"></div></div>
                     </div>
                 `;
-            } else {
-                throw new Error("Invalid data format returned");
-            }
         } catch (error) {
             console.error("LeetCode API Error:", error);
             container.innerHTML = `
@@ -300,9 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const certificateData = [
             { id: 1, title: "C, C++, DSA and STL", desc: "Successfully completed LIVE course with the name 'C, C++, DSA and STL' during the period 26-Feb-2024 to 13-Sep-2024.", img: "Certificate/C Cpp STL and DSA.png" },
             { id: 2, title: "Java SE & Data Structures and Algorithms", desc: "Successfully completed the course with the name 'Java SE & Data Structures and Algorithms' of duration 5 months.", img: "Certificate/java SE and DSA.png" },
-            { id: 3, title: "Full Stack Web Dev Masterclass (Python & Django)", desc: "Successfully completed the course 'Full Stack Web Development Masterclass using Python & Django' of duration 6 months.", img: "Certificate/Full Stack Web Dev in PY.png" },
-            { id: 4, title: "Java Collection API", desc: "In-depth specialization in Java's Collection Framework and related APIs.", img: "Certificate/certificate4.jpg" },
-            { id: 5, title: "Advanced DSA (15 Pattern Mastery)", desc: "Advanced problem-solving course mastering 15 essential algorithmic patterns.", img: "Certificate/certificate5.jpg" }
+            { id: 3, title: "Full Stack Web Dev Masterclass (Python & Django)", desc: "Successfully completed the course 'Full Stack Web Development Masterclass using Python & Django' of duration 6 months.", img: "Certificate/Full Stack Web Dev in PY.png" }
         ];
 
         const certContainer = document.querySelector('.certificates-grid');
